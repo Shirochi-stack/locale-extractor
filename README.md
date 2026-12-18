@@ -22,8 +22,17 @@ the raw name bytes and decodes them as CP932 (or another locale you pick).
 
 Right-click any `.zip` → **Locale Extractor (Japanese)** →
 *Extract here*, *Extract to "name\"*, or *Open in Locale Extractor…*.
-On Windows 11 it sits under **Show more options** (Shift+F10), as 7-Zip's classic menu does.
-Per-user install (`%LOCALAPPDATA%\Programs\LocaleExtractor`), no admin needed. Remove with `.\uninstall.ps1`.
+
+- **Windows 11 top-level menu**: a small shell extension (`shell/`, C++ `IExplorerCommand`) registered
+  through a sparse package. Windows only installs signed packages, so `install.ps1` makes a local
+  self-signed certificate, signs the package, trusts that one certificate in
+  *Local Machine → Trusted People* (one admin prompt) and deletes its private key so nothing else can
+  be signed with it. Building it needs Visual Studio C++ Build Tools and the Windows 10/11 SDK.
+- **Classic menu** (Windows 10, and *Show more options* on Windows 11): per-user registry entries.
+  `.\install.ps1 -Classic` installs only this, with no admin prompt.
+
+Installs to `%LOCALAPPDATA%\Programs\LocaleExtractor`. Remove everything, certificate included,
+with `.\uninstall.ps1`. If the new menu doesn't show right away, restart Explorer.
 
 ## Window
 
